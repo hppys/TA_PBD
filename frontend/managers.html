@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Laporan Manajer — Employee DB</title>
+    <script type="module" src="/src/pages/managers.ts"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-name">Employee DB</div>
+        <div class="logo-sub">Kelompok 18 — PBD</div>
+    </div>
+    <div class="nav-group">
+        <div class="nav-label">Menu</div>
+        <a class="nav-item" href="index.html"><span class="nav-dot"></span> Dashboard</a>
+        <a class="nav-item" href="employees.html"><span class="nav-dot"></span> Data Karyawan</a>
+        <a class="nav-item active" href="managers.html"><span class="nav-dot"></span> Laporan Manajer</a>
+        <a class="nav-item" href="search.html"><span class="nav-dot"></span> Pencarian</a>
+    </div>
+</aside>
+
+<div class="main">
+    <header class="topbar">
+        <div class="topbar-title">Laporan Manajer</div>
+        <div class="topbar-right">
+            <span class="topbar-tag">Tugas Besar PBD</span>
+            <button class="theme-toggle" onclick="toggleTheme()">Mode Gelap</button>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="page-heading">
+            <h1>Laporan Manajer</h1>
+            <p>Seluruh riwayat manajer per departemen — diambil dari <strong>view manager_profiles</strong>.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">
+                        Profil Manajer
+                        <span class="tag">VIEW</span>
+                    </div>
+                    <div class="section-sub">Sumber: <code>manager_profiles</code> — gabungan tabel employees, dept_manager, departments</div>
+                </div>
+                <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Manajer</th>
+                        <th>Nama Lengkap</th>
+                        <th>Departemen</th>
+                        <th>Mulai Jabatan</th>
+                        <th>Akhir Jabatan</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="manager-tbody">
+                    <tr><td colspan="6" class="empty-state">Memuat data...</td></tr>
+                </tbody>
+            </table>
+            <div class="perf-bar">
+                <span class="perf-dot"></span>
+                <span id="manager-time">Memuat...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

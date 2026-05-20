@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Pencarian — Employee DB</title>
+    <script type="module" src="/src/pages/search.ts"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-name">Employee DB</div>
+        <div class="logo-sub">Kelompok 18 — PBD</div>
+    </div>
+    <div class="nav-group">
+        <div class="nav-label">Menu</div>
+        <a class="nav-item" href="index.html"><span class="nav-dot"></span> Dashboard</a>
+        <a class="nav-item" href="employees.html"><span class="nav-dot"></span> Data Karyawan</a>
+        <a class="nav-item" href="managers.html"><span class="nav-dot"></span> Laporan Manajer</a>
+        <a class="nav-item active" href="search.html"><span class="nav-dot"></span> Pencarian</a>
+    </div>
+</aside>
+
+<div class="main">
+    <header class="topbar">
+        <div class="topbar-title">Pencarian Karyawan</div>
+        <div class="topbar-right">
+            <span class="topbar-tag">Tugas Besar PBD</span>
+            <button class="theme-toggle" onclick="toggleTheme()">Mode Gelap</button>
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="page-heading">
+            <h1>Pencarian Nama Belakang</h1>
+            <p>Pencarian menggunakan index pada kolom <strong>last_name</strong> untuk performa optimal.</p>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">
+                        Cari Karyawan
+                        <span class="tag">INDEX</span>
+                    </div>
+                    <div class="section-sub">Index: <code>idx_last_name</code> pada tabel employees</div>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input
+                    class="search-input"
+                    type="text"
+                    id="search-input"
+                    placeholder="Masukkan nama belakang (contoh: Facello, Bamford, Simmel...)"
+                    onkeydown="if(event.key==='Enter') doSearch()"
+                />
+                <button class="btn btn-primary" onclick="doSearch()">Cari</button>
+                <button class="btn btn-outline" onclick="clearSearch()">Reset</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Depan</th>
+                        <th>Nama Belakang</th>
+                        <th>Gender</th>
+                        <th>Tanggal Masuk</th>
+                    </tr>
+                </thead>
+                <tbody id="search-tbody">
+                    <tr><td colspan="5" class="empty-state">Masukkan nama belakang untuk mulai pencarian.</td></tr>
+                </tbody>
+            </table>
+            <div class="perf-bar">
+                <span class="perf-dot"></span>
+                <span id="search-time">Belum ada pencarian.</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Perbandingan Performa Index</div>
+                    <div class="section-sub">Bukti efisiensi query sebelum dan sesudah penggunaan index</div>
+                </div>
+            </div>
+            <div style="padding: 24px;">
+                <div class="two-col" style="gap:24px;">
+                    <div>
+                        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px;">Sebelum Index</div>
+                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:monospace;font-size:12px;line-height:1.8;">
+                            <div>type: <strong>ALL</strong></div>
+                            <div>rows: <strong>~300,024</strong></div>
+                            <div>Extra: <strong>Using where</strong></div>
+                            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);color:var(--muted);">Full Table Scan — membaca seluruh tabel</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px;">Sesudah Index</div>
+                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;font-family:monospace;font-size:12px;line-height:1.8;">
+                            <div>type: <strong>ref</strong></div>
+                            <div>key: <strong>idx_last_name</strong></div>
+                            <div>rows: <strong>~beberapa baris</strong></div>
+                            <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);color:var(--muted);">Index Scan — langsung ke baris yang relevan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
